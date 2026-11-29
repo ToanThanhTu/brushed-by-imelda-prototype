@@ -1,4 +1,4 @@
-import { menu, policies } from '../content'
+import { extras, menu, policies } from '../content'
 import { CtaBand, PageHero, SectionHead } from '../parts'
 import s from '../SoftLuxe.module.css'
 
@@ -6,14 +6,14 @@ export default function Services() {
   return (
     <main>
       <PageHero
-        eyebrow="The menu"
-        title={<>Treatments & <em>pricing</em></>}
-        lead="Every appointment includes a consultation, careful prep and aftercare advice. Prices are a guide; detailed art is quoted from your reference."
+        eyebrow="Services"
+        title={<>Services & <em>pricing</em></>}
+        lead="Every booking includes a consultation, skin prep and lashes where noted. Weddings and editorial work receive a tailored quote."
       />
 
       <section className={s.sectionTight}>
         <div className={s.wrap}>
-          <nav aria-label="Menu sections" className={s.jump}>
+          <nav aria-label="Service categories" className={s.jump}>
             {menu.map((cat) => (
               <a key={cat.id} href={`#${cat.id}`}>{cat.title}</a>
             ))}
@@ -40,6 +40,17 @@ export default function Services() {
               </ul>
             </div>
           ))}
+          <div className={s.extras}>
+            <p className={s.infoHead}>Also good to know</p>
+            <ul>
+              {extras.map((x) => (
+                <li key={x.name}>
+                  <span>{x.name}</span>
+                  <span className={s.menuPrice}>{x.price}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

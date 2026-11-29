@@ -46,7 +46,7 @@ export default function App() {
     <>
       <div className="switcher">
         <p className="switcher__title">
-          Lumi Nails <span className="switcher__muted">/ design prototypes</span>
+          Brushed by Imelda <span className="switcher__muted">/ design prototypes</span>
         </p>
         <fieldset className="switcher__group">
           <legend className="sr-only">Choose a design</legend>

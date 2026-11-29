@@ -1,25 +1,27 @@
-# Lumi Nails – design prototypes
+# Brushed by Imelda – design prototypes
 
-Three website directions for a freelance nail artist, in one Vite + React app.
+Website prototypes for **Brushed by Imelda**, a freelance makeup artist, in one Vite + React app.
+
+Live: https://toanthanhtu.github.io/brushed-by-imelda-prototype/?design=luxe
 A top bar switches between them:
 
 | | Design | Feel |
 |---|---|---|
 | A | Gallery Minimal | White, black type, cherry-red accent. Lets the photos lead. |
 | B | Candy Pop | Pink, chunky type, outlines and tilted cards. Playful nail art. |
-| C | Soft Luxe | Nude and mauve, serif type, arch-shaped photos. Calm and premium. **Chosen direction: full multi-page site.** |
+| C | Soft Luxe | Nude, rose and berry tones, serif type, vanity-mirror (arch) and compact-mirror (oval) photo frames, skin-tone swatches. **Chosen direction: full multi-page makeup artist site.** |
 
-A and B are one-page concepts. Link to one with `?design=minimal` or `?design=candy`.
+A and B are the earlier one-page concepts (made when the brief was a nail artist). Link to one with `?design=minimal` or `?design=candy`.
 
 ### Soft Luxe pages
 
 | Page | Link | Sections |
 |---|---|---|
-| Home | `?design=luxe` | Hero, statement, signature treatments, the experience, meet the artist, recent work, testimonials, booking band |
-| About | `?design=luxe&page=about` | Story, philosophy, the studio, credentials |
-| Services | `?design=luxe&page=services` | Full price menu by category, booking policies |
-| Gallery | `?design=luxe&page=gallery` | Filterable portfolio, Instagram band |
-| Contact | `?design=luxe&page=contact` | Booking request form, studio details and hours, how booking works, FAQ |
+| Home | `?design=luxe` | Split hero, statement, Bridal / Occasion / Editorial, the experience, every skin tone, meet the artist, recent work, testimonials, enquiry band |
+| About | `?design=luxe&page=about` | Story, philosophy, studio & on location (kit hygiene), credentials |
+| Services | `?design=luxe&page=services` | Bridal, occasion, editorial and lessons pricing, travel and early-start fees, booking policies |
+| Portfolio | `?design=luxe&page=gallery` | Filterable portfolio (Bridal, Occasion, Editorial, Natural), Instagram band |
+| Contact | `?design=luxe&page=contact` | Enquiry form (event date, ready-by time, location, party size), studio & travel details, how booking works, FAQ |
 
 The Soft Luxe pages are design-only: the form does not send anywhere yet.
 
@@ -35,7 +37,7 @@ npm run dev
 - `src/shared/content.ts` – studio details (name, city, email, hours...). **Fill in the `[PLACEHOLDERS]` here once**; all three designs read from it.
 - `src/shared/hooks.ts` – gallery filter and booking form state. The form is prototype-only: `onSubmit` just shows a thank-you. Post `values` to a form service or API there to receive real requests.
 - `src/designs/<Name>/` – one component + CSS module per design.
-- `src/designs/SoftLuxe/` – the full site: `content.ts` (menu, prices, gallery, FAQ, hours, policies), `parts.tsx` (header, footer, shared blocks), `pages/` (one file per page) and `SoftLuxe.module.css`.
+- `src/designs/SoftLuxe/` – the full site: `content.ts` (brand, services and prices, portfolio, skin-tone swatches, FAQ, availability, policies), `parts.tsx` (header, footer, shared blocks), `pages/` (one file per page) and `SoftLuxe.module.css`.
 - `src/App.tsx` – the design switcher.
 
 ## Photos

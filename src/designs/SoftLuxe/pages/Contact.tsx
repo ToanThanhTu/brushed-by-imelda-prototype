@@ -1,22 +1,22 @@
-import { services, studio } from '../../../shared/content'
-import { bookingSteps, faqs, hours, menu, pageHref, tones } from '../content'
+import { studio } from '../../../shared/content'
+import { availability, bookingSteps, faqs, menu, pageHref, tones } from '../content'
 import { Arch, PageHero, SectionHead } from '../parts'
 import s from '../SoftLuxe.module.css'
 
-const treatmentOptions = menu.flatMap((cat) => cat.items.map((item) => item.name))
+const serviceOptions = menu.map((cat) => cat.title)
 
 export default function Contact() {
   return (
     <main>
       <PageHero
-        eyebrow="Appointments"
-        title={<>Reserve your <em>hour</em></>}
-        lead={`Share a few details and I'll reply personally within ${studio.replyTime} to confirm a time.`}
+        eyebrow="Enquiries"
+        title={<>Let's talk about your <em>date</em></>}
+        lead={`Share a few details and I'll reply personally within ${studio.replyTime} with availability and a quote.`}
       />
 
       <section className={s.sectionTight}>
         <div className={`${s.wrap} ${s.contactLayout}`}>
-          {/* Visual only: connect to a form service later to receive requests */}
+          {/* Visual only: connect to a form service later to receive enquiries */}
           <form className={s.form} onSubmit={(e) => e.preventDefault()}>
             <div className={s.field}>
               <label htmlFor="c-name">Full name</label>
@@ -27,37 +27,45 @@ export default function Contact() {
               <input id="c-email" name="email" type="email" autoComplete="email" />
             </div>
             <div className={s.field}>
-              <label htmlFor="c-phone">Phone (optional)</label>
+              <label htmlFor="c-phone">Phone</label>
               <input id="c-phone" name="phone" type="tel" autoComplete="tel" />
             </div>
             <div className={s.field}>
-              <label htmlFor="c-service">Treatment</label>
-              <select id="c-service" name="service" defaultValue={treatmentOptions[0] ?? services[0].name}>
-                {treatmentOptions.map((name) => (
+              <label htmlFor="c-service">Service</label>
+              <select id="c-service" name="service" defaultValue={serviceOptions[0]}>
+                {serviceOptions.map((name) => (
                   <option key={name}>{name}</option>
                 ))}
               </select>
             </div>
             <div className={s.field}>
-              <label htmlFor="c-date">Preferred date</label>
+              <label htmlFor="c-date">Event date</label>
               <input id="c-date" name="date" type="date" />
             </div>
             <div className={s.field}>
-              <label htmlFor="c-time">Preferred time</label>
-              <select id="c-time" name="time" defaultValue="Any time">
-                <option>Any time</option>
-                <option>Morning</option>
-                <option>Afternoon</option>
-                <option>Evening</option>
+              <label htmlFor="c-ready">Ready-by time</label>
+              <input id="c-ready" name="readyBy" type="time" />
+            </div>
+            <div className={s.field}>
+              <label htmlFor="c-location">Location</label>
+              <select id="c-location" name="location" defaultValue="The studio">
+                <option>The studio</option>
+                <option>My home</option>
+                <option>Hotel or venue</option>
+                <option>Not sure yet</option>
               </select>
             </div>
+            <div className={s.field}>
+              <label htmlFor="c-people">People needing makeup</label>
+              <input id="c-people" name="people" type="number" min={1} defaultValue={1} />
+            </div>
             <div className={`${s.field} ${s.full}`}>
-              <label htmlFor="c-msg">Notes or inspiration</label>
-              <textarea id="c-msg" name="message" rows={4} placeholder="Colours, shapes, links to reference photos..." />
+              <label htmlFor="c-msg">Tell me about the look</label>
+              <textarea id="c-msg" name="message" rows={4} placeholder="Your outfit, skin type, inspiration links, venue address..." />
             </div>
             <div className={`${s.full} ${s.formFoot}`}>
-              <p className={s.meta}>A deposit of {studio.deposit} secures your appointment.</p>
-              <button type="submit" className={s.btn}>Send request</button>
+              <p className={s.meta}>Weddings are confirmed with a signed agreement and retainer.</p>
+              <button type="submit" className={s.btn}>Send enquiry</button>
             </div>
           </form>
 
@@ -69,12 +77,17 @@ export default function Contact() {
               <p className={s.meta}>Exact address shared once your booking is confirmed.</p>
             </div>
             <div className={s.infoBlock}>
-              <p className={s.infoHead}>Hours</p>
+              <p className={s.infoHead}>On location</p>
+              <p className={s.infoText}>Across {studio.city} & [your region]</p>
+              <p className={s.meta}>Further afield and destination weddings on request.</p>
+            </div>
+            <div className={s.infoBlock}>
+              <p className={s.infoHead}>Availability</p>
               <dl className={s.hours}>
-                {hours.map((h) => (
-                  <div key={h.day}>
-                    <dt>{h.day}</dt>
-                    <dd>{h.time}</dd>
+                {availability.map((h) => (
+                  <div key={h.label}>
+                    <dt>{h.label}</dt>
+                    <dd>{h.value}</dd>
                   </div>
                 ))}
               </dl>

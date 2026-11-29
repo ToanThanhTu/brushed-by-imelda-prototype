@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { studio } from '../../shared/content'
-import { navItems, pageHref, type LuxePage } from './content'
+import { accentSwatches, brand, navItems, pageHref, type LuxePage } from './content'
 import s from './SoftLuxe.module.css'
 
 /** True when a tone is dark enough to need light caption text. */
@@ -10,24 +10,46 @@ function isDark(hex: string) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b < 140
 }
 
-type ArchProps = {
+type FrameProps = {
   tone: string
   caption?: string
   image?: string
-  shape?: 'arch' | 'rect'
+  /** arch = vanity mirror, oval = compact mirror, rect = plain photo */
+  shape?: 'arch' | 'oval' | 'rect'
   className?: string
 }
 
-/** Image placeholder in the signature almond-arch shape. Pass `image` to show a real photo. */
-export function Arch({ tone, caption, image, shape = 'arch', className = '' }: ArchProps) {
+/** Photo placeholder in the mirror shapes used across the site. Pass `image` to show a real photo. */
+export function Arch({ tone, caption, image, shape = 'arch', className = '' }: FrameProps) {
+  const shapeClass = shape === 'rect' ? s.rect : shape === 'oval' ? s.oval : ''
   return (
     <figure
-      className={`${s.arch} ${shape === 'rect' ? s.rect : ''} ${className}`}
+      className={`${s.arch} ${shapeClass} ${className}`}
       style={{ background: tone, color: isDark(tone) ? '#F5EEE8' : '#2E2220' }}
     >
       {image && <img src={image} alt={caption ?? ''} className={s.archImg} />}
       {caption && !image && <figcaption className={s.archCap}>{caption}</figcaption>}
     </figure>
+  )
+}
+
+/** A row of round "makeup pans". Decorative unless a label is given. */
+export function Swatches({ colors, size = 14, label }: { colors: string[]; size?: number; label?: string }) {
+  return (
+    <span className={s.swatches} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+      {colors.map((c, i) => (
+        <span key={i} className={s.swatch} style={{ background: c, width: size, height: size }} />
+      ))}
+    </span>
+  )
+}
+
+export function Logo({ light = false, current = false }: { light?: boolean; current?: boolean }) {
+  return (
+    <a href={pageHref('home')} className={`${s.logo} ${light ? s.logoLight : ''}`} aria-current={current ? 'page' : undefined}>
+      <span className={s.logoPrefix}>{brand.prefix}</span>
+      <span className={s.logoName}>{brand.artist}</span>
+    </a>
   )
 }
 
@@ -58,10 +80,10 @@ export function PageHero({ eyebrow, title, lead }: { eyebrow: string; title: Rea
         <p className={s.eyebrow}>{eyebrow}</p>
         <h1 className={s.h1}>{title}</h1>
         <p className={s.lead}>{lead}</p>
-        <div className={s.ornament} aria-hidden="true">
-          <span />
-          <svg width="14" height="20" viewBox="0 0 14 20"><path d="M7 1C3.5 1 1 4 1 8v11h12V8c0-4-2.5-7-6-7Z" fill="none" stroke="currentColor" /></svg>
-          <span />
+        <div className={s.ornament}>
+          <span className={s.ornamentLine} />
+          <Swatches colors={accentSwatches} size={10} />
+          <span className={s.ornamentLine} />
         </div>
       </div>
     </section>
@@ -72,26 +94,26 @@ export function CtaBand() {
   return (
     <section className={s.cta}>
       <div className={s.wrap}>
-        <p className={s.eyebrowLight}>By appointment only</p>
+        <p className={s.eyebrowLight}>Weddings, events & editorial</p>
         <h2 className={s.ctaTitle}>
-          Reserve your <em>hour</em>
+          Let's talk about your <em>date</em>
         </h2>
-        <p className={s.ctaText}>A calm, private appointment with my full attention, from the first file to the final coat.</p>
-        <a href={pageHref('contact')} className={s.btnLight}>Request an appointment</a>
+        <p className={s.ctaText}>Tell me about your day and I'll come back with availability, a quote and a few ideas.</p>
+        <a href={pageHref('contact')} className={s.btnLight}>Enquire now</a>
       </div>
     </section>
   )
 }
 
 function Header({ current }: { current: LuxePage }) {
-  const link = (id: LuxePage, label: string, extraClass = '') => (
-    <a href={pageHref(id)} className={extraClass} aria-current={current === id ? 'page' : undefined}>
+  const link = (id: LuxePage, label: string) => (
+    <a href={pageHref(id)} aria-current={current === id ? 'page' : undefined}>
       {label}
     </a>
   )
   return (
     <>
-      <p className={s.topline}>Now booking [Month] &nbsp;/&nbsp; By appointment in {studio.city}</p>
+      <p className={s.topline}>Now booking [2027] weddings &nbsp;/&nbsp; Studio & on location in {studio.city}</p>
       <header className={s.wrap}>
         <div className={s.header}>
           <nav aria-label="Main" className={s.navWrap}>
@@ -103,14 +125,12 @@ function Header({ current }: { current: LuxePage }) {
               ))}
             </ul>
           </nav>
-          <a href={pageHref('home')} className={s.logo} aria-current={current === 'home' ? 'page' : undefined}>
-            Lumi
-          </a>
+          <Logo current={current === 'home'} />
           <div className={s.headerRight}>
             <ul className={s.nav}>
               <li>{link('contact', 'Contact')}</li>
             </ul>
-            <a href={pageHref('contact')} className={s.reserve}>Reserve</a>
+            <a href={pageHref('contact')} className={s.reserve}>Enquire</a>
           </div>
         </div>
       </header>
@@ -129,9 +149,11 @@ function Footer() {
       <div className={s.wrap}>
         <div className={s.footerGrid}>
           <div className={s.footerBrand}>
-            <p className={s.footerLogo}>Lumi</p>
-            <p className={s.footerTag}>A private nail atelier in {studio.city}. Considered manicures and fine nail art, one client at a time.</p>
-            <a href={pageHref('contact')} className={s.btnLight}>Reserve</a>
+            <Logo light />
+            <p className={s.footerTag}>
+              Bridal, occasion and editorial makeup in {studio.city}. Skin-first artistry for every skin tone, in the studio or on location.
+            </p>
+            <a href={pageHref('contact')} className={s.btnLight}>Enquire</a>
           </div>
           <div>
             <p className={s.footerHead}>Explore</p>
@@ -143,11 +165,11 @@ function Footer() {
             </ul>
           </div>
           <div>
-            <p className={s.footerHead}>Visit</p>
+            <p className={s.footerHead}>Where</p>
             <ul className={s.footerList}>
-              <li>{studio.neighbourhood}, {studio.city}</li>
-              <li>{studio.hours}</li>
-              <li>Address shared on booking</li>
+              <li>Studio in {studio.neighbourhood}, {studio.city}</li>
+              <li>On location across [your region]</li>
+              <li>Weddings 7 days a week</li>
             </ul>
           </div>
           <div>
@@ -159,8 +181,8 @@ function Footer() {
           </div>
         </div>
         <div className={s.footerBottom}>
-          <span>© 2026 Lumi Nail Atelier</span>
-          <span>Made with care in {studio.city}</span>
+          <span>© 2026 {brand.name}</span>
+          <span>{brand.descriptor} in {studio.city}</span>
           <button type="button" className={s.toTop} onClick={scrollToTop}>
             Scroll to top
             <span className={s.toTopIcon} aria-hidden="true">
